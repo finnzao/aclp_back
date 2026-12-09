@@ -1,0 +1,22 @@
+# Testes antes do deploy. No Render, em Settings > Build & Deploy > Auto-Deploy,
+# escolha "After CI Checks Pass": assim um push com teste quebrado nao vai ao ar.
+name: CI
+
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+      - name: Testes e empacotamento
+        run: ./mvnw -B verify
