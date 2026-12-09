@@ -1,4 +1,8 @@
-# Chama o backend de fora, de hora em hora. Faz tres coisas:
+# Chama o backend de fora, de segunda a sexta: as 06:30 (acorda antes do
+# expediente) e de hora em hora ate as 13:30, horario da Bahia. Roda mesmo em
+# semanas sem ninguem usando o sistema (recesso, ferias), que e quando o
+# Supabase pausa o projeto: ele pausa com cerca de 7 dias sem atividade e so
+# volta com restauracao manual. Faz tres coisas:
 #  1. acorda o servico no Render se ele dormiu (o self-ping interno nao consegue);
 #  2. o /actuator/health consulta o banco, o que mantem o projeto do Supabase ativo;
 #  3. serve de alarme: se a saude nao for UP, o workflow falha e o GitHub avisa por e-mail.
@@ -9,7 +13,8 @@ name: Manter acordado
 
 on:
   schedule:
-    - cron: '7 * * * *'
+    # o cron do GitHub e em UTC (Bahia = UTC-3) e pode atrasar alguns minutos
+    - cron: '30 9-16 * * 1-5'
   workflow_dispatch:
 
 jobs:

@@ -20,8 +20,8 @@ import java.time.Duration;
  * Limite: se o servico ja estiver dormindo, ele nao se acorda sozinho. Para isso
  * existe o workflow .github/workflows/manter-acordado.yml, que chama de fora.
  *
- * Horario: aclp.self-ping.cron (padrao: o dia todo). Para voltar ao horario de
- * expediente: ACLP_SELF_PING_CRON="0 0/10 8-13 * * MON-FRI".
+ * Horario: aclp.self-ping.cron — no Render, seg-sex das 07:00 as 13:50. Para o
+ * dia todo: ACLP_SELF_PING_CRON="0 0/10 * * * *".
  */
 @Component
 public class SelfPingScheduler {
@@ -52,7 +52,7 @@ public class SelfPingScheduler {
         return caminho == null || caminho.isEmpty() ? limpa + "/actuator/health" : limpa;
     }
 
-    @Scheduled(cron = "${aclp.self-ping.cron:0 0/10 * * * *}", zone = "America/Bahia")
+    @Scheduled(cron = "${aclp.self-ping.cron:0 0/10 7-13 * * MON-FRI}", zone = "America/Bahia")
     public void ping() {
         if (alvo == null) return;
         try {
